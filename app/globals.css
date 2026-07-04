@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.12 0 0);
+  --muted: oklch(0.38 0 0);
+  --border: oklch(0.84 0 0);
+  --surface: oklch(0.97 0 0);
+  --inverse-muted: oklch(0.78 0 0);
+  --inverse-border: oklch(0.28 0 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-border: var(--inverse-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+a,
+button {
+  text-underline-offset: 0.18em;
+}
+
+.legal-prose {
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+
+.legal-prose section {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+}
+
+.legal-prose section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.legal-prose h2 {
+  max-width: 54rem;
+  text-wrap: balance;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+
+.legal-prose h3 {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.legal-prose p,
+.legal-prose li,
+.legal-prose address {
+  width: min(100%, 68ch);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.legal-prose p,
+.legal-prose ul,
+.legal-prose ol,
+.legal-prose address {
+  margin-top: 1rem;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.25rem;
+}
+
+.legal-prose li + li {
+  margin-top: 0.55rem;
+}
+
+.legal-prose a {
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .legal-prose p,
+  .legal-prose li,
+  .legal-prose address {
+    color: black;
+  }
 }
