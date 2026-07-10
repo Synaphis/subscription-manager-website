@@ -24,7 +24,7 @@ Use the existing Geist Sans and Geist Mono fonts from the starter project. Geist
 ## Components
 
 - Header: simple brand mark, product/legal navigation, and App Store CTA.
-- Footer: repeated Apple-review links plus company placeholder contact.
+- Footer: repeated Apple-review links plus Synetra Systems parent-company contact.
 - CTA: central `appStoreUrl` config controls whether the App Store button is live or disabled.
 - Legal pages: narrow readable column, dated policy metadata, explicit contact block.
 - Illustrations: CSS/HTML line objects only, no raster imagery.
